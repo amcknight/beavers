@@ -62,9 +62,12 @@ about 2 seconds of one core (measured on 40 such machines), so the whole list is
 
 ## What `far/` holds
 
-- `src/far.rs` (`search`, `verify`), `machine.rs`, `shape.rs`, `limits.rs`, `settings.rs`: the producer's files at
-  0.8.0. The code is unchanged. Comments that pointed outside this folder were edited on 2026-12-30.
+About 1,070 lines of Rust.
+
+- `src/far.rs` (`search`, `verify`), `machine.rs`, `shape.rs`, `limits.rs`: the producer's files at 0.8.0, with
+  nothing rewritten. Removed, by deletion alone: what FAR does not use (the other deciders' limits and settings,
+  the tree's corridor rule, a three-line wrapper around `search`) and the unit tests of `far.rs`, which need the
+  producer's tree walk. Comments that pointed outside this folder were edited.
 - `src/main.rs`, `src/lib.rs`, `tests/known.rs`: written on 2026-12-30 to run FAR alone on a list.
 - Not here: the rest of the producer, with the four deciders tried before FAR. The 387,674 machines left open
   were not run again with this program.
-- `cargo test` runs `tests/known.rs` only. The unit tests inside `far.rs` use producer modules that are not here.

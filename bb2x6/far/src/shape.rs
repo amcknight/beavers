@@ -1,4 +1,4 @@
-//! Shape, machine text, the corridor rule and the census caps (CHECKING.md sections 2, 4 and 8).
+//! Shape and machine text (`bbi9/CHECKING.md` section 2).
 
 use crate::machine::{Machine, Transition, HALT, STATE_LETTERS, UNDEFINED};
 
@@ -81,27 +81,6 @@ pub fn boxed(text: &str) -> Machine {
     m
 }
 
-/// CHECKING.md section 4. A machine of `shape` (s, k) at `depth` d is in the corridor of the cell (S, K) at
-/// `cell_depth` D when d ≤ D, s ≤ S, k ≤ K, S − s ≤ D − d and K − k ≤ D − d.
-pub fn in_corridor(shape: (u32, u32), depth: u32, cell: (u32, u32), cell_depth: u32) -> bool {
-    let ((s, k), (big_s, big_k)) = (shape, cell);
-    if depth > cell_depth || s > big_s || k > big_k {
-        return false;
-    }
-    let slack = cell_depth - depth;
-    big_s - s <= slack && big_k - k <= slack
-}
-
-/// CHECKING.md section 8. The census cap for an ancestor at `depth`, 4,000,000 steps at depths 0 to 7 and
-/// 100,000 at depth 8 or deeper.
-pub fn census_cap(depth: u32) -> u64 {
-    if depth <= 7 {
-        4_000_000
-    } else {
-        100_000
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -127,23 +106,5 @@ mod tests {
         assert_eq!(shape(&boxed("1RB3LA4RB0RB2LA_1LB2LA3LA1RA---")), (2, 5));
         assert_eq!(shape(&boxed("0RB")), (1, 1));
         assert_eq!(shape(&Machine::empty(BOX, BOX)), (0, 1));
-    }
-
-    #[test]
-    fn corridor_rule() {
-        assert!(in_corridor((8, 2), 8, (9, 2), 9));
-        assert!(!in_corridor((7, 2), 8, (9, 2), 9));
-        assert!(!in_corridor((9, 3), 8, (9, 2), 9));
-        assert!(in_corridor((0, 1), 0, (9, 10), 9));
-        assert!(in_corridor((9, 2), 9, (9, 2), 9));
-        assert!(!in_corridor((9, 1), 9, (9, 2), 9));
-    }
-
-    #[test]
-    fn census_caps() {
-        assert_eq!(
-            (census_cap(0), census_cap(7), census_cap(8)),
-            (4_000_000, 4_000_000, 100_000)
-        );
     }
 }

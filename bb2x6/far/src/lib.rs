@@ -3,5 +3,4 @@
 pub mod far;
 pub mod limits;
 pub mod machine;
-pub mod settings;
 pub mod shape;
