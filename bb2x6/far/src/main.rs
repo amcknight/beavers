@@ -1,10 +1,6 @@
 //! Runs the FAR search on a list of machines, one text a line on standard input, and writes one line a machine
-//! in the same order: `text NONHALT_FAR side n table e` (tab separated) or `text UNKNOWN`.
-//!
-//! Written for this release, 2026-12-30. The producer's own command (`bbi9 decide LIST`) tries its other
-//! deciders before FAR, and those are not published here. On the BB(2,6) list they decided nothing, so this
-//! program's answers on that list should be the producer's. Every line is the same for any number of threads:
-//! the search is bounded by counted nodes, never by time.
+//! in the same order: `text NONHALT_FAR side n table e` (tab separated) or `text UNKNOWN`. The limit is counted
+//! nodes, so a line does not depend on the number of threads.
 
 use std::io::{self, BufRead, Write};
 
@@ -14,7 +10,7 @@ use bbi9_far::far::search;
 use bbi9_far::machine::Machine;
 use bbi9_far::shape::{boxed, text};
 
-/// The lines decided at a time, the chunk size of the 2026-11-17 run.
+/// The lines decided and written at a time.
 const CHUNK: usize = 2000;
 
 const USAGE: &str = "usage: far [--max-n N] [--budget NODES] [--threads J] < list.txt > out.tsv
@@ -22,8 +18,8 @@ const USAGE: &str = "usage: far [--max-n N] [--budget NODES] [--threads J] < lis
   --budget NODES   search nodes spent on one machine at most (default 1000000)
   --threads J      worker threads (default: all)";
 
-/// The producer's `decide::line_text`, copied: the machine's own trimmed text when that text is the same
-/// machine, else the list's text.
+/// The text a line gives the machine `m` of the list text `t`: its `shape::text` when that text is the same
+/// machine, else `t`.
 fn line_text(m: &Machine, t: &str) -> String {
     let owned = m.owning_states();
     if owned == 0 || owned != (1u32 << owned.count_ones()) - 1 {

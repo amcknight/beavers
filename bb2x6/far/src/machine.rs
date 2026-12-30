@@ -1,4 +1,4 @@
-//! Turing machine model and the bbchallenge text format. Mirrors beaver/tm/machine.py.
+//! Turing machine model and the bbchallenge text format.
 //!
 //! A machine is a table indexed by (state, symbol). Each cell is a Transition
 //! or None (undefined). Reaching an undefined cell halts without executing a

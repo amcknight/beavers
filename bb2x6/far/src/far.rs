@@ -1,9 +1,7 @@
-//! Finite automata reduction (FAR), the NONHALT_FAR certificate of CHECKING.md section 6, in its direct form.
-//! A certificate is a side and a table, a deterministic automaton with n states that reads the tape left of
-//! the head (of the machine's mirror image for side R). The machine and the table fix the smallest relation R
-//! and the set a, so verifying is not a search. Finding a table is, and `search` tries the canonical tables in
-//! the order of the spec's section 2, which is the prototype's (`far/far.py`, `search_detail`), counting its
-//! nodes the same way.
+//! Finite automata reduction (FAR) in its direct form, the NONHALT_FAR certificate of `bbi9/CHECKING.md`
+//! section 6. A certificate is a side and a table, a deterministic automaton with n states that reads the tape
+//! left of the head (of the machine's mirror image for side R). The machine and the table fix the smallest
+//! relation R and the set a, so verifying is not a search. Finding a table is: `search`.
 //!
 //! A node (i, q) is the index i·m + q and ⊥ is n·m, so a set of nodes is a `u128` (n·m + 1 ≤ 101). The edges
 //! on the symbol b out of the node x are the set `rows[b * nodes + x]`.
@@ -489,7 +487,7 @@ impl<'o> SideSearch<'o> {
     }
 }
 
-/// The search of the spec's section 2. For n from 1 to `max_n`, side L and then side R at each n, it tries the
+/// For n from 1 to `max_n`, side L and then side R at each n, it tries the
 /// canonical tables with n states depth first, one node per digit tried, and the first full table that
 /// survives is the certificate. The nodes count across every n and both sides, and the search gives up when
 /// the next node would be number `budget` + 1. A digit is pruned when a path of 0-edges from (0, A) reaches ⊥
@@ -555,7 +553,7 @@ pub fn search(m: &Machine, max_n: usize, budget: u64) -> Search {
     }
 }
 
-/// The producer's certificate, `search` with n up to `s.max_n` and `s.budget` nodes. Panics when `s.max_n` is
+/// `search` with n up to `s.max_n` and `s.budget` nodes, its certificate alone. Panics when `s.max_n` is
 /// above `FAR_MAX_N`.
 pub fn certificate(m: &Machine, s: &FarSettings) -> Option<FarCert> {
     search(m, s.max_n, s.budget).cert
@@ -849,7 +847,6 @@ mod tests {
 
     #[test]
     fn producer_choices_and_nodes() {
-        // The spec's section 5.
         for (text, fields, nodes) in [
             ("0RA", "L 1 0 2", 1),
             ("1RA---", "L 1 00 4", 2),
@@ -931,8 +928,7 @@ mod tests {
         );
     }
 
-    /// The cheap first check of the spec's section 2, which runs in every build. The builder check's own
-    /// implementation and the prototype both count 8,258,198 nodes.
+    /// No halter of the tree to depth 4 gets a certificate, and the node count is pinned.
     #[test]
     fn depth_4_halters_take_the_prototypes_nodes() {
         let halters = tree_halters(4);
@@ -948,10 +944,10 @@ mod tests {
         assert_eq!(nodes, 8_258_198);
     }
 
-    /// The soundness sweep of the spec's section 2. Every machine of CHECKING.md's tree to depth 5 that reaches
-    /// an undefined pair within 1,000 steps halts, 166,813 with the root, so no NONHALT_FAR certificate may
-    /// hold for it. The search with n from 1 to 3 on both sides, run to the end, finds nothing and counts the
-    /// prototype's 862,141,658 nodes, and every canonical table with n of 1 or 2 on both sides puts (0, A) in a.
+    /// The soundness sweep. Every machine of CHECKING.md's tree to depth 5 that reaches an undefined pair
+    /// within 1,000 steps halts, 166,813 with the root, so no NONHALT_FAR certificate may hold for it. The
+    /// search with n from 1 to 3 on both sides, run to the end, finds nothing in 862,141,658 nodes, and every
+    /// canonical table with n of 1 or 2 on both sides puts (0, A) in a.
     /// Slow in a debug build, so it runs with `cargo test --release`.
     #[test]
     #[cfg_attr(

@@ -2,7 +2,7 @@
 
 use crate::machine::{Machine, Transition, HALT, STATE_LETTERS, UNDEFINED};
 
-/// States and symbols of every producer machine: `Machine::empty(BOX, BOX)` plus cells.
+/// States and symbols of every machine `boxed` makes: `Machine::empty(BOX, BOX)` plus cells.
 pub const BOX: u8 = 10;
 
 /// The shape (s, k): owned states, and 1 plus the largest written symbol (1 when there are none).
@@ -11,8 +11,7 @@ pub fn shape(m: &Machine) -> (u32, u32) {
 }
 
 /// The CHECKING.md section 2 text: s rows of k cells joined by `_`, the empty string for the empty machine.
-/// A target keeps its own letter even when it owns no row. Panics unless the owned states are 0 to s - 1,
-/// which holds for every machine in the tree.
+/// A target keeps its own letter even when it owns no row. Panics unless the owned states are 0 to s - 1.
 pub fn text(m: &Machine) -> String {
     let (s, k) = shape(m);
     let mut out = String::with_capacity(s as usize * (3 * k as usize + 1));

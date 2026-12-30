@@ -1,4 +1,4 @@
-//! Three machines of the BB(2,6) list with the certificates the 2026-11-17 run gave them, one for each n found.
+//! Two machines of the BB(2,6) list with their certificates of the 2026-11-17 run, and a halter, which has none.
 
 use bbi9_far::far::{search, verify};
 use bbi9_far::shape::boxed;

@@ -5,7 +5,7 @@ edition = "2021"
 description = "The FAR search of the bbi9 producer 0.8.0, as it ran on the BB(2,6) holdout list on 2026-11-17"
 
 [lib]
-# far.rs keeps its unit tests as they were, and they use modules of the producer that are not in this folder.
+# far.rs's unit tests use producer modules that are not in this folder.
 test = false
 
 [[bin]]

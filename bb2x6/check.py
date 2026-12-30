@@ -1,4 +1,4 @@
-"""Checks every line of a certificate file with the checker of ../bbi9/checker (no search, standard library only).
+"""Checks every line of a certificate file with ../bbi9/checker/bbi9check.py.
 
     python check.py 2x6_decided_1829_NONHALT_FAR_unofficial_2026-11-17.tsv
 """

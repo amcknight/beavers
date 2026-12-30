@@ -1,8 +1,7 @@
-//! The producer's search settings: how far each decider of the ladder looks before it gives up. They change
-//! which machines get a certificate and which stay UNKNOWN, never whether a certificate is valid, and none may
-//! pass the contract's limits (`limits.rs`). The command line sets them with `--cps`, `--rwl`, `--far`,
-//! `--cpsh` and `--tc-records`, and `off` switches a decider off. `--order` sets the order in which the ladder
-//! tries the four deciders.
+//! Search settings: how far each decider looks before it gives up. They change which machines get a
+//! certificate and which stay UNKNOWN, never whether a certificate is valid, and none may pass the limits of
+//! `limits.rs`. `far.rs` uses `FarSettings`. The other deciders' settings and the parsing of the producer's
+//! flags (`--cps`, `--rwl`, `--far`, `--cpsh`, `--tc-records`, `--order`) are used by nothing in this folder.
 
 use crate::limits::{
     CPSH_MAX_C, CPSH_MAX_H, CPSH_MAX_N, CPS_MAX_C, CPS_MAX_N, FAR_MAX_N, RWL_MAX_B, RWL_MAX_C,
@@ -68,7 +67,7 @@ impl DeciderKind {
     }
 }
 
-/// The order of producers up to 0.6.0, and of this one without `--order`.
+/// The order without `--order`.
 pub const LEGACY_ORDER: [DeciderKind; 4] = [
     DeciderKind::Cps,
     DeciderKind::Rwl,
@@ -181,7 +180,7 @@ fn parse_cps(value: &str) -> Result<CpsSettings, String> {
 fn parse_rwl(value: &str) -> Result<RwlSettings, String> {
     let v = numbers(value, 5, "B/T/FIRST/C/RUNS")?;
     within("B", v[0], 1, RWL_MAX_B as u64)?;
-    // The producer tries T from 2 (rwl.rs), so a largest T of 1 would search nothing.
+    // RWL tries T from 2, so a largest T of 1 would search nothing.
     within("T", v[1], 2, RWL_MAX_T as u64)?;
     within("C", v[3], 1, RWL_MAX_C as u64)?;
     within("FIRST", v[2], 1, v[3])?;

@@ -1,6 +1,5 @@
-//! The contract's limits (CHECKING.md section 6 and section 9), in one place. A certificate past one of them is
-//! invalid whatever it says, and no setting of the producer may pass one. CHECKING.md's limits table in section 6
-//! names these constants with their values, and tests/bbi9 checks that the two agree.
+//! The limits of `bbi9/CHECKING.md` sections 6 and 9. A certificate past one of them is invalid whatever it
+//! says, and no search setting may pass one. FAR uses `FAR_MAX_N` and `FAR_MAX_E`.
 
 /// The largest cap. The checker refuses steps above it (CHECKING.md section 9, steps 1 and 3).
 pub const MAX_CAP: u64 = 10_000_000;
