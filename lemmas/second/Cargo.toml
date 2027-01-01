@@ -1,0 +1,19 @@
+[package]
+name = "second"
+version = "0.1.0"
+edition = "2021"
+autotests = false
+
+[[bin]]
+name = "second"
+path = "second.rs"
+
+[[test]]
+name = "tests"
+path = "tests.rs"
+
+[profile.release]
+overflow-checks = true
+
+[profile.test]
+opt-level = 2
